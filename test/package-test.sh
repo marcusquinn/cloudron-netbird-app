@@ -194,7 +194,7 @@ assert_release_image() {
 assert_image_pins() {
 	local upstream_version="0.84.0"
 	assert_release_image netbird-server "$upstream_version" server || return 1
-	assert_contains Dockerfile 'netbirdio/dashboard:v2.97.0@sha256:203b2dc90dc20d3fd45729caac7c922deb399586a68202e0a35be099720bac7d AS dashboard' || return 1
+	assert_contains Dockerfile 'netbirdio/dashboard:v2.99.0@sha256:8005cb3bfbb1433de117af5070b27b175f10730f8acb548e398ab6d20cddf9f4 AS dashboard' || return 1
 	assert_release_image reverse-proxy "$upstream_version" proxy || return 1
 	assert_contains Dockerfile 'cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee' || return 1
 	assert_contains Dockerfile 'LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-netbird-app"' || return 1
@@ -233,7 +233,8 @@ main() {
 	# shellcheck disable=SC2016 # Assert the envsubst placeholders literally.
 	assert_contains start.sh '${NETBIRD_GOOGLE_ANALYTICS_ID} ${NETBIRD_GOOGLE_TAG_MANAGER_ID}' || return 1
 	# shellcheck disable=SC2016 # Assert the envsubst placeholders literally.
-	assert_contains start.sh '${NETBIRD_MATOMO_URL} ${NETBIRD_MATOMO_SITE_ID} ${NETBIRD_ANALYTICS_EXCLUDED_EMAILS} ${NETBIRD_ANNOUNCEMENT}' || return 1
+	assert_contains start.sh '${NETBIRD_MATOMO_URL} ${NETBIRD_MATOMO_SITE_ID} ${NETBIRD_ANALYTICS_EXCLUDED_EMAILS} ${NETBIRD_ASSISTANT_API_ENDPOINT} ${NETBIRD_ANNOUNCEMENT}' || return 1
+	assert_contains start.sh 'export NETBIRD_ASSISTANT_API_ENDPOINT=""' || return 1
 	assert_contains start.sh 'export NETBIRD_ANNOUNCEMENT=""' || return 1
 	# Keep the parent privileged for log/PID access; only its services drop privileges.
 	assert_contains start.sh 'exec /usr/bin/supervisord --configuration /app/code/supervisord.conf --nodaemon' || return 1
