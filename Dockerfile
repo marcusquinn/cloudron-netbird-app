@@ -1,6 +1,6 @@
-FROM netbirdio/netbird-server:0.84.0@sha256:e439e43e8db328656baeafe124939cfdac3a71cc38fcad9b44deefe0e84a5ede AS server
+FROM netbirdio/netbird-server:0.84.1@sha256:ed0d0ffd29412c74e70b99c8db7f7d739181c9e482a1d4b2a5905a37d67c24e4 AS server
 FROM netbirdio/dashboard:v2.99.0@sha256:8005cb3bfbb1433de117af5070b27b175f10730f8acb548e398ab6d20cddf9f4 AS dashboard
-FROM netbirdio/reverse-proxy:0.84.0@sha256:95e300535962fc103247539824ca216f7c2deb27f5d7c95cc4931d7d2a85556b AS proxy
+FROM netbirdio/reverse-proxy:0.84.1@sha256:7479216e4e2be04c8b8f03689d72bf913e1e24e5f2416cf89e52dc406fcbafc4 AS proxy
 FROM cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
 
 LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-netbird-app"
@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     iproute2 \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy the multi-architecture combined server image published for NetBird v0.84.0.
+# Copy the multi-architecture combined server image published for NetBird v0.84.1.
 RUN mkdir -p /app/code/bin
 COPY --from=server /go/bin/netbird-server /app/code/bin/netbird-server
 RUN chmod +x /app/code/bin/netbird-server
