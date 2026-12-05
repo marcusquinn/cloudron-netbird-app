@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.9] - 2026-12-05
+
+### Changed
+
+- Update the NetBird dashboard from v2.99.0 to v2.100.0 with a pinned image
+  digest (package 2.7.9). NetBird server stays at 0.84.1 and Cloudron base at
+  6.0.1.
+
 ## [2.7.8] - 2026-12-02
 
 ### Changed
