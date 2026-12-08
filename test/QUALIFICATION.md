@@ -73,7 +73,7 @@ backup, WireGuard peers, public ACME TLS, or an external network path.
 | Bridge restart and narrow fail-closed drift repair | Historical observation; bridge crash recovery executed (2026-11-11 record); drift repair not rerun | Disposable proxy bridge and a documented, reversible drift fixture | Restart recovers; only approved drift repair is applied | Restore fixture configuration; never auto-repair a shared host |
 | Local package and container contract | Reproducible baseline | Run the safe local entrypoints above against a locally built image | Commands exit zero; smoke reports labeled cleanup | Local Docker resources only; no host ports or remote targets |
 | Full backup and restore | Executed once into an isolated clone (2.6.2, 2026-11-11 record); in-place restore not executed | Verified backup, restore target, rollback owner, downtime window, and written restore runbook | Restored PostgreSQL and `/app/data` state supports login and peer operation | Restoration is destructive; retain verified backup and rollback evidence |
-| Certificate renewal | Deferred: platform renews only inside the CA's ARI window (2026-11-11 record); separate maintenance approval required | Named staging/production certificate policy, DNS ownership, ACME rate-limit budget, rollback procedure | Renewed certificate is served by both web and native TLS paths | One bounded issuance attempt; no retry loop or unrelated DNS changes |
+| Certificate renewal | Executed: platform renewal observed on web and native TLS (2026-12-08 note under the 2026-11-11 record); failed-renewal recovery not executed | Named staging/production certificate policy, DNS ownership, ACME rate-limit budget, rollback procedure | Renewed certificate is served by both web and native TLS paths | One bounded issuance attempt; no retry loop or unrelated DNS changes |
 | Host reboot, Docker/platform restart, or Cloudron upgrade | Executed: reboot and upgrades on 2.6.0 (2026-10-16); Docker-only restart and reboot on 2.7.3 (2026-11-11); repeat needs separate maintenance approval | Maintenance window, backup, rollback plan, exact platform versions, and operator consent | App returns healthy; setup state, secrets, native port, and peer connectivity persist | No shared restart or upgrade is performed by this harness |
 | IPv6 and direct-container isolation | Executed once on production with external dual-stack probes and a same-host neighbour container (2.7.3, 2026-11-11 record) | Isolated dual-stack test network and explicit firewall/container exposure map | Required public paths work; direct container paths remain inaccessible | Never probe arbitrary public or internal addresses |
 | MCP server OAuth sign-in from a real client | Partially executed: local container with `NB_MCP_ENABLED` off/on and a read-only `NB_MCP_TOOLS` list, then the production install with discovery and an Auditor-token MCP client (2.7.5, 2026-11-14 record); browser OAuth sign-in not executed | Public install with MCP enabled, a disposable non-owner NetBird user and one MCP client; see [MCP server](../docs/MCP-SERVER.md#verify) | `401` challenge; root discovery returns JSON; consent and sign-in complete; a read-only connection refuses a write tool; `mcp.session.start` audit entry | Sign out with token revocation, delete the test user, unset `NB_MCP_ENABLED` if it was off before |
@@ -222,6 +222,13 @@ Observed:
   TLS addon files and restarts the app container when they change, so the
   native listener should pick up a renewal. That is from code inspection;
   verify the renewal after the window.
+- **Certificate renewal (verified 2026-12-08).** A read-only check after the
+  ARI window found both TLS paths serving the same renewed certificate
+  (serial ending `48BED107AB`, replacing the pre-renewal serial ending
+  `10FB5F22C7`), with `notAfter` 2027-03-05. The web path (443) and the native
+  port both negotiated ALPN `h2`; the native port negotiated TLS 1.3
+  `X25519MLKEM768`. No issuance was forced and nothing was restarted from the
+  check. Failed-renewal recovery remains unexecuted.
 
 Cleanup: the restore clone was uninstalled; the disposable peer, setup keys,
 proxy services and labelled containers/volumes were deleted (smoke runs
