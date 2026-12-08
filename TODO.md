@@ -84,8 +84,6 @@ t022,Add keyless provenance for Cloudron catalogs,,,,,,backlog
 
 - [ ] t022 Add keyless provenance for Cloudron catalogs ref:GH#74
 
-- [x] t30 docs: NetBird MCP server setup and OAuth discovery routing #feat ref:GH#247 pr:#248 completed:2026-11-14
-- [x] t31 docs(qualification): record live MCP evidence on the production install (2.7.5) #docs ref:GH#250 pr:#251 completed:2026-11-16
 
 ## In Progress
 
@@ -100,10 +98,9 @@ t022,Add keyless provenance for Cloudron catalogs,,,,,,backlog
 -->
 
 ## Done
+<!-- todo-archive: high-water=t31; older done/declined entries are in todo/done/YYYY-MM.md (GH#41532) -->
 
 <!-- markdownlint-disable-next-line MD013 -->
-- [x] t24 Fix NetBird native client transport on Cloudron #bug #priority:high ref:GH#121 pr:#122 testing:runtime-verified completed:2026-09-12
-- [x] t23 Fix first-run dashboard setup authentication and STUN port mapping #auto-dispatch ~1h ref:GH#114 logged:2026-09-11 pr:#115 testing:runtime-verified completed:2026-09-11
 <!--TOON:done[10]{id,desc,owner,tags,est,actual,logged,started,completed,status}:
 t24,Fix NetBird native client transport on Cloudron,,bug priority:high,,,,,2026-09-12,done
 t23,Fix first-run dashboard setup authentication and STUN port mapping,,auto-dispatch,~1h,,2026-09-11,,2026-09-11,done
@@ -117,14 +114,6 @@ t010,Consolidate validate_env error reporting — PR #23 review feedback,marcus,
 t011,Fix quality-debt in SECURITY.md from PR #28 review feedback,marcus,quality-debt security,~20m,~20m,2026-03-07,2026-03-07,2026-03-07,done
 -->
 
-- [x] t004 Audit README.md — ensure version references are current, install instructions accurate, configuration options complete, screenshots/examples up to date. #docs #audit ref:GH#3 logged:2026-03-01 completed:2026-03-01 pr:#4
-- [x] t005 Fix unused FIRST_RUN variable (ShellCheck SC2034) @marcus #quality #shellcheck ~15m risk:low ref:GH#6 logged:2026-03-01 completed:2026-03-01 pr:#8
-- [x] t006 Add nginx security headers and run nginx as non-root @marcus #security ~30m risk:low ref:GH#5 logged:2026-03-01 started:2026-03-01 completed:2026-03-01 pr:#10
-- [x] t007 Validate required CLOUDRON_* environment variables on startup @marcus #quality ~15m risk:low ref:GH#7 logged:2026-03-01 started:2026-03-01 completed:2026-03-01 pr:#9
-- [x] t008 Add error handling for openssl encryption key generation @marcus #quality #security ~15m risk:low ref:GH#11 logged:2026-03-01 started:2026-03-01 completed:2026-03-01
-- [x] t009 Fix quality-debt in start.sh from PR #9 review feedback @marcus #quality-debt ~15m risk:low ref:GH#14 logged:2026-03-06 started:2026-03-06 completed:2026-03-07 pr:#23
-- [x] t010 Consolidate validate_env error reporting — PR #23 review feedback @marcus #quality-debt ~15m risk:low ref:GH#25 logged:2026-03-07 started:2026-03-07 completed:2026-03-07 pr:#26
-- [x] t011 Fix quality-debt in SECURITY.md from PR #28 review feedback @marcus #quality-debt #security ~20m risk:low ref:GH#31 logged:2026-03-07 started:2026-03-07 completed:2026-03-07 pr:#33
 
 ## Declined
 
