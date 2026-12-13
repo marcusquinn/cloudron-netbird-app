@@ -8,7 +8,14 @@ updates:
       prefix: "chore(deps):"
     labels:
       - "dependencies"
-      - "docker"
+    # netbird-server and reverse-proxy must bump as a matched pair with
+    # CloudronManifest.json via r916 (cloudron-package-monitor); cloudron/base
+    # is governed by aidevops CLOUDRON_PINNED_BASE_IMAGE. Keep Dependabot
+    # focused on the independently versioned dashboard image.
+    ignore:
+      - dependency-name: "netbirdio/netbird-server"
+      - dependency-name: "netbirdio/reverse-proxy"
+      - dependency-name: "cloudron/base"
 
   - package-ecosystem: github-actions
     directory: /
