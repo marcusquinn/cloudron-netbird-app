@@ -1,5 +1,5 @@
 FROM netbirdio/netbird-server:0.85.1@sha256:8d678300c3fce70c627a86e44b3878bfc1ed491be21cc2cfb397aaae231fb6d8 AS server
-FROM netbirdio/dashboard:v2.99.0@sha256:8005cb3bfbb1433de117af5070b27b175f10730f8acb548e398ab6d20cddf9f4 AS dashboard
+FROM netbirdio/dashboard:v2.101.0@sha256:4ffc76afda0c0d8cf4de9cea50a293b4760e139d59c43f8a8080920eea307bd1 AS dashboard
 FROM netbirdio/reverse-proxy:0.85.1@sha256:c5682f83eab080e0cc6f3119569ad4cb6b97a395a2752c0c4e3da02f8d8a8317 AS proxy
 FROM cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
 

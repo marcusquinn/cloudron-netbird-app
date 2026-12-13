@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.10] - 2026-12-13
+
+### Changed
+
+- Update NetBird dashboard from `v2.99.0` to `v2.101.0` with pinned image
+  digest (package 2.7.10). NetBird server and reverse proxy stay at `0.85.1`
+  and Cloudron base at `6.0.1`.
+- Scope Docker Dependabot updates to `netbirdio/dashboard` (ignoring matched
+  `netbird-server`/`reverse-proxy` images and `cloudron/base`, which are
+  managed by `cloudron-package-monitor`).
+
 ## [2.7.9] - 2026-12-13
 
 ### Changed
