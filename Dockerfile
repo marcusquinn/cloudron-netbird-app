@@ -5,8 +5,11 @@ FROM cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff29
 
 LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-netbird-app"
 
+# The base image ships a packages.redis.io apt source whose signing key is not
+# installed (NO_PUBKEY), which fails apt-get update. This app installs nothing
+# from it, so drop the source; signature verification stays enabled.
 # Install dependencies
-RUN apt-get update && apt-get install -y --no-install-recommends \
+RUN rm -f /etc/apt/sources.list.d/redis.list && apt-get update && apt-get install -y --no-install-recommends \
     nginx \
     supervisor \
     jq \
