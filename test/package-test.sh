@@ -194,7 +194,7 @@ assert_release_image() {
 assert_image_pins() {
 	local upstream_version="0.85.2"
 	assert_release_image netbird-server "$upstream_version" server || return 1
-	assert_contains Dockerfile 'netbirdio/dashboard:v2.102.1@sha256:23d194ab330009269f4448fe910e9984fbb7c1f3d4d868abd882a55f4bb9761a AS dashboard' || return 1
+	assert_release_image dashboard "v2.103.1" dashboard || return 1
 	assert_release_image reverse-proxy "$upstream_version" proxy || return 1
 	assert_contains Dockerfile 'cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b' || return 1
 	assert_contains Dockerfile 'LABEL org.opencontainers.image.source="https://github.com/marcusquinn/cloudron-netbird-app"' || return 1
