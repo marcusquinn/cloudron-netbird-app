@@ -1,3 +1,7 @@
+[2.7.12]
+* Update Cloudron base image from 6.0.1 to 6.0.2 with pinned digest.
+* Update NetBird dashboard from v2.101.0 to v2.103.1 with pinned image digest (includes upstream dependency and CA certificate security updates, table column settings, and >3 nameserver support). NetBird server and reverse proxy stay at 0.85.2.
+
 [2.7.11]
 * Update NetBird server and the optional reverse proxy from 0.85.1 to 0.85.2 with pinned image digests. Dashboard stays at v2.101.0 and Cloudron base at 6.0.1.
 

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.12] - 2026-12-23
+
+### Changed
+
+- Update the Cloudron base image from `6.0.1` to `6.0.2` with a pinned digest
+  (package 2.7.12).
+- Update NetBird dashboard from `v2.101.0` to `v2.103.1` with a pinned image
+  digest (superseding unpublished `v2.102.1` on `main`; includes upstream
+  dependency and CA certificate security updates, table column settings, and
+  more than three nameservers per group; runtime `envsubst` placeholder contract
+  verified unchanged). NetBird server and reverse proxy stay at `0.85.2`.
+- Verify the pinned `netbirdio/dashboard` image via `assert_release_image` in
+  `test/package-test.sh` and ignore `netbirdio/dashboard` in Dependabot so
+  future dashboard releases flow through `cloudron-package-monitor`
+  `secondary_upstreams` and the standing release policy.
+
 ## [2.7.11] - 2026-12-18
 
 ### Changed
