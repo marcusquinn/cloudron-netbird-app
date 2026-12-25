@@ -1,3 +1,6 @@
+[2.7.13]
+* Update NetBird dashboard from v2.103.1 to v2.104.0 with pinned image digest (includes exit nodes menu, account picker on peer login setting, multiple event streaming destinations per account, and Safari MSP picker scrollbar fix). NetBird server and reverse proxy stay at 0.85.2 and Cloudron base at 6.0.2.
+
 [2.7.12]
 * Update Cloudron base image from 6.0.1 to 6.0.2 with pinned digest.
 * Update NetBird dashboard from v2.101.0 to v2.103.1 with pinned image digest (includes upstream dependency and CA certificate security updates, table column settings, and >3 nameserver support). NetBird server and reverse proxy stay at 0.85.2.

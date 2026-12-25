@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.13] - 2026-12-25
+
+### Changed
+
+- Update NetBird dashboard from `v2.103.1` to `v2.104.0` with a pinned image
+  digest (package 2.7.13; includes exit nodes menu, account picker on peer
+  login setting, multiple event streaming destinations per account, and a Safari
+  MSP picker scrollbar fix; runtime `envsubst` placeholder contract verified
+  unchanged). NetBird server and reverse proxy stay at `0.85.2` and Cloudron
+  base at `6.0.2`.
+
 ## [2.7.12] - 2026-12-23
 
 ### Changed
