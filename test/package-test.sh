@@ -192,7 +192,7 @@ assert_release_image() {
 
 # Every upstream and base image is pinned by tag and digest.
 assert_image_pins() {
-	local upstream_version="0.85.2"
+	local upstream_version="0.86.0"
 	assert_release_image netbird-server "$upstream_version" server || return 1
 	assert_release_image dashboard "v2.103.1" dashboard || return 1
 	assert_release_image reverse-proxy "$upstream_version" proxy || return 1
@@ -203,7 +203,7 @@ assert_image_pins() {
 }
 
 main() {
-	jq -e '.manifestVersion == 2 and .version == "2.7.12" and .upstreamVersion == "0.85.2" and .minBoxVersion == "10.0.0" and .iconUrl != "" and .packagerName != "" and .packagerUrl == "https://github.com/marcusquinn" and .packageUrl == "https://github.com/marcusquinn/cloudron-netbird-app" and (.mediaLinks | length) > 0 and .changelog == "file://CHANGELOG"' \
+	jq -e '.manifestVersion == 2 and .version == "2.7.13" and .upstreamVersion == "0.86.0" and .minBoxVersion == "10.0.0" and .iconUrl != "" and .packagerName != "" and .packagerUrl == "https://github.com/marcusquinn" and .packageUrl == "https://github.com/marcusquinn/cloudron-netbird-app" and (.mediaLinks | length) > 0 and .changelog == "file://CHANGELOG"' \
 		"${ROOT_DIR}/CloudronManifest.json" >/dev/null || fail "Manifest version contract failed" || return 1
 	[[ -f "${ROOT_DIR}/CloudronVersions.json" ]] || fail "CloudronVersions.json is missing" || return 1
 	[[ -f "${ROOT_DIR}/docs/PUBLISHING.md" ]] || fail "Publishing guide is missing" || return 1
