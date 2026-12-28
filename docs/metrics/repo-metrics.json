@@ -1,7 +1,7 @@
 {
   "schema": "aidevops.repo-metrics.v1",
   "schema_version": 1,
-  "generated_at": "2026-12-25T02:37:26Z",
+  "generated_at": "2026-12-28T13:04:45Z",
   "tool": {
     "name": "aidevops repo-metrics",
     "version": "1.0.0"
@@ -12,7 +12,7 @@
   },
   "summary": {
     "source_files": 56,
-    "code": 9933,
+    "code": 10010,
     "comments": 379,
     "blanks": 1311,
     "languages": 6,
@@ -22,10 +22,10 @@
     {
       "name": "JSON",
       "files": 2,
-      "code": 3130,
+      "code": 3207,
       "comments": 0,
       "blanks": 0,
-      "percentage": 31.51,
+      "percentage": 32.04,
       "color": "#292929"
     },
     {
@@ -34,7 +34,7 @@
       "code": 3126,
       "comments": 0,
       "blanks": 845,
-      "percentage": 31.47,
+      "percentage": 31.23,
       "color": "#083fa1"
     },
     {
@@ -43,7 +43,7 @@
       "code": 2520,
       "comments": 83,
       "blanks": 306,
-      "percentage": 25.37,
+      "percentage": 25.17,
       "color": "#3572A5"
     },
     {
@@ -52,7 +52,7 @@
       "code": 1016,
       "comments": 180,
       "blanks": 134,
-      "percentage": 10.23,
+      "percentage": 10.15,
       "color": "#89e051"
     },
     {
@@ -61,7 +61,7 @@
       "code": 115,
       "comments": 105,
       "blanks": 16,
-      "percentage": 1.16,
+      "percentage": 1.15,
       "color": "#cb171e"
     },
     {
