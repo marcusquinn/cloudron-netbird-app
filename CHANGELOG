@@ -1,3 +1,6 @@
+[2.7.14]
+* Update NetBird server and the optional reverse proxy from 0.86.0 to 0.86.1 with pinned image digests (upstream patch release; no server or proxy configuration changes). Dashboard stays at v2.103.1 and Cloudron base at 6.0.2.
+
 [2.7.13]
 * Update NetBird server and the optional reverse proxy from 0.85.2 to 0.86.0 with pinned image digests (includes exit nodes API, optional reverse-proxy rate limiting, header-auth credential throttling, QUIC reliable control streams, and management/proxy reliability fixes). Dashboard stays at v2.103.1 and Cloudron base at 6.0.2.
 
