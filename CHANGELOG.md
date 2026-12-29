@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.14] - 2026-12-29
+
+### Changed
+
+- Update NetBird server and the optional reverse proxy from `0.86.0` to
+  `0.86.1` with pinned image digests (package 2.7.14; upstream patch release
+  with no server or proxy configuration changes). Dashboard stays at `v2.103.1`
+  and Cloudron base at `6.0.2`.
+
 ## [2.7.13] - 2026-12-25
 
 ### Changed
